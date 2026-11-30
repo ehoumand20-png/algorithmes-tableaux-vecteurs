@@ -1,0 +1,117 @@
+// ==================== PROBLEME 1 ====================
+ALGORITHME SommeElementsDistincts
+VARIABLES
+    ens1, ens2 : TABLEAU [0..99] D'ENTIER
+    n1, n2, i, j, somme : ENTIER
+    present : BOOLEEN
+DEBUT
+    somme <- 0
+
+    // Elements de ens1 absents de ens2
+    POUR i DE 0 A n1 - 1 FAIRE
+        present <- FAUX
+        POUR j DE 0 A n2 - 1 FAIRE
+            SI ens1[i] = ens2[j] ALORS
+                present <- VRAI
+            FIN SI
+        FIN POUR
+        SI NON present ALORS
+            somme <- somme + ens1[i]
+        FIN SI
+    FIN POUR
+
+    // Elements de ens2 absents de ens1
+    POUR i DE 0 A n2 - 1 FAIRE
+        present <- FAUX
+        POUR j DE 0 A n1 - 1 FAIRE
+            SI ens2[i] = ens1[j] ALORS
+                present <- VRAI
+            FIN SI
+        FIN POUR
+        SI NON present ALORS
+            somme <- somme + ens2[i]
+        FIN SI
+    FIN POUR
+
+    Afficher("Somme des elements distincts : ", somme)
+FIN
+
+
+// ==================== PROBLEME 2 (PROCEDURE) ====================
+PROCEDURE dot_product(v1 : TABLEAU D'REEL, v2 : TABLEAU D'REEL, taille : ENTIER, VAR ps : REEL)
+VARIABLES
+    k : ENTIER
+DEBUT
+    ps <- 0
+    POUR k DE 0 A taille - 1 FAIRE
+        ps <- ps + (v1[k] * v2[k])
+    FIN POUR
+FIN PROCEDURE
+
+ALGORITHME VecteursOrthogonauxProcedure
+VARIABLES
+    n, taille, couple, k : ENTIER
+    ps : REEL
+    v1, v2 : TABLEAU [0..99] D'REEL
+DEBUT
+    Lire(n)
+    Lire(taille)
+
+    POUR couple DE 1 A n FAIRE
+        POUR k DE 0 A taille - 1 FAIRE
+            Lire(v1[k])
+        FIN POUR
+        POUR k DE 0 A taille - 1 FAIRE
+            Lire(v2[k])
+        FIN POUR
+
+        Appeler dot_product(v1, v2, taille, ps)
+
+        SI ps = 0 ALORS
+            Afficher("Couple ", couple, " : orthogonaux")
+        SINON
+            Afficher("Couple ", couple, " : non orthogonaux")
+        FIN SI
+    FIN POUR
+FIN
+
+
+// ==================== PROBLEME 2 (FONCTION) ====================
+FONCTION dot_product_fct(v1 : TABLEAU D'REEL, v2 : TABLEAU D'REEL, taille : ENTIER) : REEL
+VARIABLES
+    k : ENTIER
+    resultat : REEL
+DEBUT
+    resultat <- 0
+    POUR k DE 0 A taille - 1 FAIRE
+        resultat <- resultat + (v1[k] * v2[k])
+    FIN POUR
+    RETOURNER resultat
+FIN FONCTION
+
+ALGORITHME VecteursOrthogonauxFonction
+VARIABLES
+    n, taille, couple, k : ENTIER
+    ps : REEL
+    v1, v2 : TABLEAU [0..99] D'REEL
+DEBUT
+    Lire(n)
+    Lire(taille)
+
+    POUR couple DE 1 A n FAIRE
+        POUR k DE 0 A taille - 1 FAIRE
+            Lire(v1[k])
+        FIN POUR
+        POUR k DE 0 A taille - 1 FAIRE
+            Lire(v2[k])
+        FIN POUR
+
+        ps <- dot_product_fct(v1, v2, taille)
+
+        SI ps = 0 ALORS
+            Afficher("Couple ", couple, " : orthogonaux")
+        SINON
+            Afficher("Couple ", couple, " : non orthogonaux")
+        FIN SI
+    FIN POUR
+FIN
